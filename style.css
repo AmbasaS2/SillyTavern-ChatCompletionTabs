@@ -1,67 +1,100 @@
-/* Use native theme colors; style only extension-owned controls. */
-#left-nav-panel .openai-tab-content {
+/* -- Generic Tab System -- */
+
+/* Base Tab Content */
+.openai-tab-content {
     display: none;
+    animation: fadeIn var(--animation-duration-slow, 0.2s) ease-in-out;
 }
-#left-nav-panel .openai-tab-content.active {
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.openai-tab-content.active {
     display: block;
-    margin-block: 0.8em;
+    margin-top: 0.8em;
+    margin-bottom: 0.8em;
     width: 100%;
-    min-width: 0;
 }
-#left-nav-panel .openai-tab-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+/* Base Tab Buttons */
+.openai-tab-buttons {
+    display: flex;
     position: sticky;
     top: 0;
-    z-index: 2;
-    gap: 4px;
     margin-top: 0.25em;
-    padding: 4px;
-    border: 1px solid var(--SmartThemeBorderColor);
+    padding: 2px;
     border-radius: 8px;
+    overflow: hidden;
     background: var(--SmartThemeBlurTintColor);
+    backdrop-filter: blur(calc(var(--SmartThemeBlurStrength, 10px)));
+    -webkit-backdrop-filter: blur(calc(var(--SmartThemeBlurStrength, 10px)));
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor) 15%, transparent);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--SmartThemeBodyColor) 5%, transparent);
+    z-index: 1000;
+    flex-wrap: wrap;
 }
-#left-nav-panel .openai-tab-button {
+
+.openai-tab-button {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    box-sizing: border-box;
-    min-height: 40px;
-    min-width: 0;
-    margin: 0;
-    padding: 5px 6px;
-    border: 1px solid transparent;
-    border-radius: 5px;
+    margin: 2px;
+    padding: 6px 8px;
     background: transparent;
+    border: none;
+    border-radius: 6px;
     color: var(--SmartThemeBodyColor);
-    font-family: inherit;
     font-size: calc(var(--mainFontSize, 1rem) * 0.85);
     font-weight: 500;
-    opacity: 0.72;
     cursor: pointer;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    position: relative;
+    opacity: 0.5;
+    transition: all var(--animation-duration-slow, 0.2s) ease-in-out;
+    white-space: nowrap;
+    min-width: fit-content;
 }
-#left-nav-panel .openai-tab-button:hover,
-#left-nav-panel .openai-tab-button:focus-visible,
-#left-nav-panel .openai-tab-button.active {
+
+.openai-tab-button:hover {
     opacity: 1;
+    transform: translateY(-1px);
 }
-#left-nav-panel .openai-tab-button.active {
-    background: color-mix(in srgb, var(--SmartThemeBodyColor) 12%, transparent);
-    border-color: color-mix(in srgb, var(--SmartThemeBodyColor) 30%, var(--SmartThemeBorderColor));
-    font-weight: 600;
+
+.openai-tab-button.active {
+    background: color-mix(in srgb, var(--SmartThemeBodyColor) 15%, transparent);
+    color: var(--SmartThemeBodyColor);
+    opacity: 1;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--SmartThemeBodyColor) 10%, transparent);
 }
-#left-nav-panel .openai-tab-button:focus-visible {
-    outline: 2px solid var(--SmartThemeQuoteColor, var(--SmartThemeBodyColor));
-    outline-offset: -2px;
-}
-#left-nav-panel .openai-tab-button i {
-    flex-shrink: 0;
+
+.openai-tab-button i {
     font-size: 0.9em;
 }
-#left-nav-panel .openai-tab-content #completion_prompt_manager .completion_prompt_manager_header,
-#left-nav-panel .openai-tab-content #completion_prompt_manager .completion_prompt_manager_header div {
-    margin-top: unset;
+
+/* -- OpenAI Specific Styles -- */
+
+body:has(.openai-tab-buttons) {
+    #completion_prompt_manager .completion_prompt_manager_header {
+        margin-top: unset;
+    }
+    #completion_prompt_manager .completion_prompt_manager_header div {
+        margin-top: unset;
+    }
+}
+#movingUIreset {
+    width: fit-content;
+}
+
+#ChatCompletionTabs-drawer label[for="ChatCompletionTabs-enabled"] {
+    margin-top: 0.75em;
+    margin-bottom: 0.75em;
 }
