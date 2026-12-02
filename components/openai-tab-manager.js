@@ -22,17 +22,15 @@ export class OpenAITabManager {
             tabs: {
                 parameters: {
                     label: 'Parameters',
-                    icon: 'fa-solid fa-vial',
+                    icon: 'fa-solid fa-sliders',
                     contentSelectors: [
                         '#left-nav-panel #range_block_openai',
-                        '#left-nav-panel #openai_settings',
-                        '#left-nav-panel #logit_bias_openai',
-                        '#left-nav-panel [data-source*="openai"]:not(.openai-tab-content):not(.openai-tab-buttons)'
+                        '#left-nav-panel #openai_settings'
                     ]
                 },
                 prompts: {
                     label: 'Prompts',
-                    icon: 'fa-solid fa-file-edit',
+                    icon: 'fa-solid fa-file-lines',
                     contentSelectors: [
                         '#left-nav-panel #completion_prompt_manager'
                     ]
